@@ -106,3 +106,38 @@ body.family-focus,.family-focus .main-wrap,.journey{background:var(--bg)}
  .lesson-focus{margin-top:12px}.chain-scene{margin-top:16px;margin-bottom:8px}.chain-ring{height:50px}.chain-day-name{margin-top:14px}
  .journey-cta.daily-check{min-height:60px;padding:10px 12px}.journey-bottom{padding:8px 0}.action-caption{margin-top:6px}
 }
+
+/* Reference direction: mint welcome area and soft, tactile controls. */
+:root{--bg:oklch(.98 .006 165);--surface:oklch(1 0 0);--tint:oklch(.93 .035 165);--line:oklch(.88 .025 165)}
+.journey{background:linear-gradient(to bottom,oklch(.85 .09 165) 0 330px,var(--bg) 330px);max-width:1100px}
+.family-focus>.pilot{background:oklch(.8 .09 165)}
+.journey-center{justify-content:flex-start;padding-top:24px}
+.journey h1{font-size:44px;font-weight:700;letter-spacing:-.03em;margin:16px 0 10px}
+.journey h1 em{color:oklch(.3 .055 165)}
+.child-picker{background:oklch(.97 .02 165);border-radius:24px;padding:2px 8px 2px 4px}
+.child-avatar{background:oklch(.9 .05 165)}
+.lesson-focus{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 24px;width:min(100%,520px);margin-top:24px;align-items:flex-start;text-align:left;gap:8px}
+.lesson-name,.lesson-scope{justify-content:flex-start}.lesson-name strong{font-size:19px}.lesson-name span{font-size:12px}.lesson-scope strong{color:var(--muted)}
+.journey-action{width:390px}.journey-cta.daily-check{background:var(--tint);border-color:oklch(.82 .045 165)}
+.journey-cta.daily-check .check-box{background:white;border-color:var(--brand)}
+.daily-check[aria-checked="true"] .check-box{background:var(--brand);color:white}
+.journey-bottom{border:0;gap:12px;padding:14px 0 8px}
+.teacher-peek{background:oklch(.95 .025 75);border-radius:12px;padding:12px;min-height:64px}
+.teacher-avatar{background:oklch(.87 .07 75);color:oklch(.32 .04 75);border-radius:10px;width:36px;height:36px}
+.message-peek{background:oklch(.93 .035 165);border:0;border-radius:12px;min-height:64px;padding:12px 18px;font-weight:650}
+.journey-utilities{padding-bottom:4px}
+@media(max-width:700px){
+ .journey{background:linear-gradient(to bottom,oklch(.85 .09 165) 0 234px,var(--bg) 234px);padding:16px 20px 8px}
+ .journey-center{padding:18px 0 4px}.journey h1{font-size:32px;margin:12px 0 8px;line-height:1.12}.journey-subtitle{font-size:12px}
+ .child-picker{padding:0 10px}.child-picker select{font-size:12px;max-width:140px}
+ .lesson-focus{margin-top:20px;padding:14px 16px;gap:5px}.lesson-name strong{font-size:17px}.lesson-focus span{font-size:11px}.lesson-scope strong{font-size:12px}
+ .chain-scene{margin-top:22px;margin-bottom:8px}.chain-ring{height:52px}.chain-day-name{margin-top:16px}
+ .journey-bottom{gap:10px;padding-top:10px}.teacher-peek{padding:10px;gap:8px;min-height:60px}.teacher-peek small{max-width:133px;font-size:10px}.teacher-peek strong{font-size:12px}.teacher-avatar{width:30px;height:34px}
+ .message-peek{min-height:60px;padding:10px;font-size:11px;gap:6px}.journey-utilities{font-size:9px}
+}
+@media(max-height:740px) and (max-width:700px){
+ .journey{padding-top:12px;background:linear-gradient(to bottom,oklch(.85 .09 165) 0 216px,var(--bg) 216px)}
+ .journey-center{padding-top:10px}.journey h1{font-size:30px;margin:10px 0 8px}.lesson-focus{padding:12px 14px;margin-top:16px}.chain-scene{margin-top:16px}.chain-ring{height:46px}.chain-day-name{margin-top:12px}.journey-progress{margin-top:12px}.journey-bottom{padding-top:6px}
+}
+
+@media(max-height:740px) and (max-width:700px){.journey .timer-hint{margin-bottom:4px;min-height:12px}.journey .practice-timer{min-height:36px}.journey .practice-timer button{min-height:36px;padding:4px 12px}.journey .chain-scene{margin-top:12px;margin-bottom:4px}.journey .action-caption{margin-top:4px;min-height:20px}.journey .journey-bottom{padding-bottom:4px}.journey .journey-utilities button{min-height:28px;padding:4px 0}}
