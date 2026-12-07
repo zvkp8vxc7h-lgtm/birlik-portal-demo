@@ -63,3 +63,46 @@ body.family-focus{background:oklch(.22 .045 22)}
 .sheet-range{margin-bottom:16px;font-weight:600}
 @media(max-width:700px){.journey-brand{font-size:23px;letter-spacing:-.025em}.lesson-focus{margin-top:16px;gap:4px}.lesson-name strong{font-size:14px}.lesson-focus span{font-size:10px}.lesson-scope strong{font-size:11px}.daily-check .check-copy strong{font-size:13px}.daily-check .check-copy small{font-size:10px}.journey-cta.daily-check{min-height:60px}}
 @media(max-height:740px) and (max-width:700px){.lesson-focus{margin-top:12px}.chain-scene{margin-top:16px}.journey-cta.daily-check{min-height:60px;padding:10px 12px}.action-caption{font-size:8px}}
+
+/* Warm paper, forest ink: readable family portal theme. */
+:root{--brand:oklch(.38 .07 165);--ink:oklch(.27 .025 165);--muted:oklch(.46 .025 165);--bg:oklch(.975 .012 85);--surface:oklch(.995 .005 85);--line:oklch(.85 .02 85);--tint:oklch(.93 .025 165)}
+body.family-focus,.family-focus .main-wrap,.journey{background:var(--bg)}
+.journey{--hero-white:var(--ink);--hero-muted:var(--muted);--hero-pink:var(--brand)}
+.family-focus>.pilot{background:oklch(.91 .025 85);color:var(--ink)}
+.family-focus>.pilot span{color:var(--muted)}
+.journey h1{font-weight:600;letter-spacing:-.035em;line-height:1.12}
+.journey-brand>span{font-size:11px;font-weight:500;letter-spacing:0}
+.child-avatar,.teacher-avatar{background:var(--tint);color:var(--brand)}
+.child-picker select{font-size:13px;font-weight:550}
+.week-chip{font-size:12px}.journey-subtitle{font-size:14px}
+.lesson-focus{gap:6px}.lesson-focus span{font-size:12px}.lesson-name strong{font-size:17px;font-weight:650}.lesson-scope strong{font-size:14px;font-weight:550}
+.chain-ring{background:var(--bg);border-color:oklch(.76 .055 35);box-shadow:none}
+.chain-day.is-today .chain-ring{border-color:oklch(.55 .12 35)}
+.chain-day.is-done .chain-ring{border-color:oklch(.51 .11 var(--link-hue));background:oklch(.94 .03 var(--link-hue));box-shadow:none}
+.chain-day.is-done .chain-ring>span{color:oklch(.34 .07 var(--link-hue))}
+.chain-day-name{font-size:12px}.journey-track{height:5px;background:oklch(.88 .02 85)}.journey-track>span{background:oklch(.49 .12 var(--progress-hue))}
+.journey-progress{font-size:12px}.practice-timer button{font-size:13px}.practice-timer button:hover:not(:disabled){background:var(--tint)}
+.timer-hint{font-size:11px}.journey-cta.daily-check{background:var(--surface);border-color:oklch(.7 .04 165);color:var(--ink);padding:14px 16px}
+.journey-cta.daily-check:not(:disabled):hover{background:var(--tint);border-color:var(--brand)}
+.check-copy strong{font-weight:650;font-size:15px}.check-copy small{font-size:12px;line-height:1.4}
+.journey-cta.daily-check[aria-checked="true"]{background:var(--tint);border-color:var(--brand)}
+.daily-check[aria-checked="true"] .check-box{background:var(--brand);border-color:var(--brand);color:white}
+.action-caption,.action-caption button{font-size:11px}
+.journey-bottom{border-color:var(--line)}.teacher-peek strong{font-size:13px;font-weight:650}.teacher-peek small{font-size:12px}
+.message-peek{border-color:var(--line);font-size:12px;background:var(--surface)}.message-peek:hover{background:var(--tint)}
+.journey-utilities,.journey-utilities button{font-size:11px}.week-complete h1 em,.week-complete .week-chip{color:var(--brand)}
+.hero-dialog::backdrop{background:oklch(.2 .025 165 / .55)}
+@media(max-width:700px){
+ .journey{padding:18px 22px 8px}.journey h1{font-size:36px;margin:18px 0 12px}.journey-subtitle{font-size:13px;max-width:310px}
+ .journey-brand{font-size:23px}.journey-brand>span{font-size:10px}.week-chip{font-size:10px}.child-picker select{font-size:12px}
+ .lesson-focus{margin-top:18px;gap:4px}.lesson-focus span{font-size:11px}.lesson-name strong{font-size:15px}.lesson-scope strong{font-size:12px}
+ .chain-scene{margin-top:24px;margin-bottom:12px}.chain-day-name{font-size:11px;margin-top:18px}.journey-progress{font-size:11px;margin-top:14px}
+ .practice-timer button{font-size:12px}.timer-hint{font-size:10px}.daily-check .check-copy strong{font-size:14px}.daily-check .check-copy small{font-size:11px}
+ .action-caption,.action-caption button{font-size:10px}.teacher-peek strong{font-size:12px}.teacher-peek small{font-size:11px;max-width:150px}.message-peek{font-size:11px;padding:10px}
+ .journey-utilities,.journey-utilities button{font-size:10px}
+}
+@media(max-height:740px) and (max-width:700px){
+ .journey{padding-top:12px}.journey-center{padding:8px 0 4px}.journey h1{font-size:32px;margin:12px 0 8px}.journey-subtitle{font-size:12px}
+ .lesson-focus{margin-top:12px}.chain-scene{margin-top:16px;margin-bottom:8px}.chain-ring{height:50px}.chain-day-name{margin-top:14px}
+ .journey-cta.daily-check{min-height:60px;padding:10px 12px}.journey-bottom{padding:8px 0}.action-caption{margin-top:6px}
+}
