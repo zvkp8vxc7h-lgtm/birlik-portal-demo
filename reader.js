@@ -16,7 +16,7 @@ export function readerMarkup({done,weekend,ayah=1}) {
  <section class="reader-block normal-block" aria-labelledby="normal-heading"><div class="reader-section-title"><h3 id="normal-heading">Normal</h3><span>Dinle ve tekrar et</span></div>
  <div class="verse-stage"><span class="verse-number">Fâtiha · ${number}. ayet</span><p class="arabic-verse" dir="rtl" lang="ar" id="plain-verse">${verseMarkup(false,number)}</p></div>
  <div class="reciter-player"><button id="verse-play" class="verse-play" aria-label="Ayeti dinle"><span aria-hidden="true">▶</span></button><div><strong>Mahmud Halil el-Hüsarî</strong><span id="audio-status" role="status">Ayeti dinle</span></div><button id="verse-replay" class="verse-replay" aria-label="Ayeti baştan dinle">↺</button><audio id="verse-audio" preload="none" src="${verse.audio}"></audio></div>
- <p class="reading-follow-hint" id="reading-follow-hint">Dinlerken küçük kırmızı üçgeni takip et.</p>
+ <p class="reading-follow-hint" id="reading-follow-hint">Dinlerken ışıldayan kelimeyi takip et.</p>
  <p class="reader-help">Bir kez de yardımsız okumayı dene. İhtiyaç duyarsan tekrar dinle.</p></section>
  <section class="reader-block tajwid-block" aria-labelledby="tajwid-heading"><div class="reader-section-title"><h3 id="tajwid-heading">Tecvid</h3><span>Seçili kurallar</span></div><p class="arabic-verse" dir="rtl" lang="ar" id="colored-verse">${verseMarkup(true,number)}</p><button class="inline-verse-play" id="tecvid-play" aria-label="Tecvid bölümünde ayeti dinle"><span aria-hidden="true">▶</span> Ayeti dinle</button>${rules.map(rule=>`<div class="taj-rule"><span class="taj-dot ${rule.tone}"></span><p><strong>${rule.label}</strong>${rule.text}</p></div>`).join('')}<p class="reader-help">Renk, kuralın geçtiği kelimeyi bütün olarak vurgular; kelimenin bütün harflerinin aynı kurala tâbi olduğunu göstermez. Bu görünüm tüm tecvid kurallarını kapsamaz. Uzatmaları ve ayet sonundaki duruşu kayıttan dinle.</p></section>
  <section class="reader-block letters-block" aria-labelledby="letters-heading"><div class="reader-section-title"><h3 id="letters-heading">Harfler</h3><span>İsim · Çıkış yeri</span></div><p class="reader-help">Ayetteki harflere dokun. Harfin adını ve çıkış yerini gör.</p><div class="letter-picker" dir="rtl">${letters.map(([glyph,name],i)=>`<button data-letter="${i}" aria-label="${name} harfi" aria-pressed="${i===0}" lang="ar">${glyph}</button>`).join('')}</div><div class="letter-detail" aria-live="polite"><span id="letter-glyph" lang="ar">${letters[0][0]}</span><div><h4 id="letter-name">${letters[0][1]}</h4><p id="letter-place">${letters[0][2]}</p></div></div><p class="reader-help">Kısa mahreç hatırlatmalarıdır. Sesi hocanı dinleyerek öğren; üstteki oynatıcı ayetin tamamını okur.</p></section>
@@ -31,7 +31,7 @@ export function bindReader(dialog) {
  const play=dialog.querySelector('#verse-play'),status=dialog.querySelector('#audio-status');
  let frame=0;
  function follow(){
-  const active=audio.ended?-1:activeWordAt(audio.currentTime,number);
+  const active=audio.paused||audio.ended?-1:activeWordAt(audio.currentTime,number);
   for(const verse of dialog.querySelectorAll('.arabic-verse'))verse.querySelectorAll('.verse-word').forEach((word,index)=>{
    word.classList.toggle('is-reading',index===active);
    if(index===active)word.setAttribute('aria-current','location');else word.removeAttribute('aria-current');
