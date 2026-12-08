@@ -1,8 +1,9 @@
-import {DAYS,seed,weekOf,record,complete,percent,PRACTICE_MS,timerRemaining,resumeTimer,pauseTimer} from './model.js';
+import {DAYS,seed,useHamzaProfile,weekOf,record,complete,percent,PRACTICE_MS,timerRemaining,resumeTimer,pauseTimer} from './model.js';
 const KEY='birlik-pilot-v1';
 const teacherProfile={name:'Yusuf Y.',initials:'YY'};
 let state=seed(),storageError=false;
 try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved?.version===1&&Array.isArray(saved.students)&&saved.students.length&&saved.weeks&&Array.isArray(saved.messages))state=saved;}catch{storageError=true;}
+useHamzaProfile(state);
 let role='family',page='home',studentId=state.students[0].id,date='2026-12-07',editing=null;
 let heroSheet=null, celebrate=false;
 const TIMER_KEY='birlik-practice-timers-v1';
@@ -48,7 +49,7 @@ function renderHero(){
  const weekend=[0,6].includes(new Date(date+'T12:00:00').getDay()),done=r.days.includes(date),count=r.days.length;
  const first=esc(s.name.split(' ')[0]);
  main.innerHTML=`<section class="journey ${celebrate?'just-completed':''} ${count===5?'week-complete':''}" aria-label="${esc(s.name)} için haftalık tekrar">
- <div class="journey-top"><div class="journey-brand">Hamza C<span>öğrenci portalı</span></div><label class="child-picker"><span class="child-avatar">${s.initials}</span><select id="student" aria-label="Çocuğunuz">${state.students.map(child=>`<option value="${child.id}" ${child.id===studentId?'selected':''}>${esc(child.name)}</option>`).join('')}</select></label></div>
+ <div class="journey-top"><div class="student-identity"><div class="student-name-line"><strong>${esc(s.name)}</strong><span class="student-signal" role="img" aria-label="Öğrenci portalı açık" title="Bu cihazda portal açık"></span></div><span class="student-identity-caption">Öğrenci portalı</span></div><div class="teacher-identity"><span>Hocam</span><strong>${esc(teacherProfile.name)}</strong></div></div>
  <div class="journey-center"><div class="week-chip"><span></span>${format(week)} – ${format(add(week,4))} <span class="chip-divider">/</span> ${count===5?'✓ Hafta tamamlandı':'Hafta içi tekrar'}</div>
  <h1>${count===5?`Harikasın, ${first}!`:done?`Eline sağlık, ${first}!`:`Selam, ${first}!`}</h1>
  <p class="journey-subtitle">${count===5?'Bu haftanın beş halkası da tamam.':done?'Bugünün tekrarı tamam. Yarın devam ederiz.':'Bugünün küçük adımı: birlikte 5 dakika.'}</p>
@@ -64,7 +65,7 @@ function renderHero(){
  </section>`;
  const dialog=document.querySelector('.hero-dialog');
  const openSheet=type=>{heroSheet=type;celebrate=false;render();};
- document.querySelector('#student').onchange=e=>{studentId=e.target.value;celebrate=false;render();};
+ 
  
  document.querySelector('#teacher-note').onclick=()=>openSheet('note');
  document.querySelector('#lesson-detail').onclick=()=>openSheet('note');
@@ -94,7 +95,7 @@ function chat(s){const messages=state.messages.filter(m=>m.studentId===s.id);ret
 function guide(){return `<section class="card guide"><article><h2>1. Hocanız haftalık çalışmayı belirler</h2><p>Hoca görünümünde öğrenci satırındaki “Düzenle” ile çalışma, aileye yönerge ve değerlendirme kaydedilir.</p></article><article><h2>2. Evde beş dakika tekrar edersiniz</h2><p>Aile görünümünde “Bugünkü tekrarı yaptık” onayı yalnızca seçili hafta içi gününü tamamlar. Aynı gün ikinci kayıt oluşmaz. Yanlış işareti geri alabilirsiniz.</p></article><article><h2>3. Beş halka birlikte tamamlanır</h2><p>Test tarihini her gün değiştirerek zinciri deneyin. Her haftanın kayıtları ayrıdır; eski haftaya dönerek önceki ilerlemeyi görebilirsiniz. Hafta sonu tekrar düğmesi kapalıdır.</p></article><article><h2>4. Aile ve hoca iletişimde kalır</h2><p>Mesajlar bölümünden yazın, diğer görünüme geçip cevaplayın. Aynı tarayıcıdaki iki sekmede değişiklikler otomatik güncellenir.</p></article><article><h2>Bu pilotun sınırları</h2><p>Gerçek giriş, yetkilendirme, cihazlar arası canlı takip ve güvenli sunucu henüz bağlı değildir. Profil seçimi sadece test içindir. Veriler tarayıcıda saklanır; gerçek öğrenci bilgisi kullanmayın. Tarayıcı verileri silinirse kayıtlar kaybolur.</p></article><div style="margin-top:24px"><button class="secondary" id="reset">Örnek verileri sıfırla</button><p class="caption">Yalnızca bu tarayıcıdaki pilot kayıtlarını siler.</p></div></section>`;}
 function bind(){document.querySelector('#complete')?.addEventListener('click',()=>{if(complete(state,date,studentId)){delete practiceTimers[practiceKey()];saveTimers();const ok=persist();celebrate=true;render();if(ok)toast('Bir halka daha tamamlandı. Elinize sağlık!');}});document.querySelector('#undo')?.addEventListener('click',()=>{const r=record(state,weekOf(date),studentId);r.days=r.days.filter(d=>d!==date);celebrate=false;const ok=persist();render();if(ok)toast('Bugünkü işaret geri alındı.');});document.querySelectorAll('[data-open-chat]').forEach(b=>b.onclick=()=>{page='messages';render();});document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{editing=b.dataset.edit;render();document.querySelector('.editor').scrollIntoView({block:'nearest'});});document.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>{studentId=b.dataset.chat;page='messages';render();});document.querySelector('#cancel-edit')?.addEventListener('click',()=>{editing=null;render();});document.querySelector('#assignment-form')?.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),assignment=f.get('assignment').trim(),note=f.get('note').trim();if(!assignment||!note){toast('Çalışma başlığı ve yönerge boş bırakılamaz.');return;}Object.assign(record(state,weekOf(date),editing),{assignment,note,workRange:f.get('workRange').trim(),evaluation:f.get('evaluation').trim()});const ok=persist();editing=null;render();if(ok)toast('Haftalık çalışma kaydedildi.');});document.querySelector('#message-form')?.addEventListener('submit',e=>{e.preventDefault();const text=new FormData(e.target).get('message').trim();if(!text){toast('Lütfen bir mesaj yazın.');return;}state.messages.push({studentId,role,text,time:new Date().toISOString()});const ok=persist();render();const area=document.querySelector('.messages');area.scrollTop=area.scrollHeight;document.querySelector('[name="message"]').focus();if(ok)toast('Örnek mesaj bu tarayıcıya kaydedildi.');});document.querySelector('#reset')?.addEventListener('click',()=>{if(confirm('Bu tarayıcıdaki bütün pilot tekrarları, çalışmalar ve mesajlar sıfırlansın mı?')){state=seed();practiceTimers={};saveTimers();studentId=state.students[0].id;editing=null;const ok=persist();render();if(ok)toast('Pilot örnek verilerine dönüldü.');}});}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{page=b.dataset.page;editing=null;render();}));document.querySelectorAll('[data-role]').forEach(b=>b.addEventListener('click',()=>{role=b.dataset.role;editing=null;render();}));
-window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{const next=JSON.parse(e.newValue);if(next.version===1){state=next;render();toast('Diğer sekmedeki pilot kayıtları güncellendi.');}}catch{toast('Diğer sekmedeki kayıt okunamadı.');}}});render();
+window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{const next=JSON.parse(e.newValue);if(next.version===1){state=useHamzaProfile(next);render();toast('Diğer sekmedeki pilot kayıtları güncellendi.');}}catch{toast('Diğer sekmedeki kayıt okunamadı.');}}});render();
 
 setInterval(syncTimer,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncTimer();});
