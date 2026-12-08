@@ -1,5 +1,5 @@
 import {quizMarkup,quizReady,bindQuiz,stopQuizAudio} from './quiz.js?v=13';
-import {readerMarkup,bindReader} from './reader.js?v=11';
+import {readerMarkup,bindReader} from './reader.js?v=14';
 import {DAYS,seed,useHamzaProfile,weekOf,record,complete,percent,PRACTICE_MS,timerRemaining,resumeTimer,pauseTimer} from './model.js?v=10';
 const KEY='birlik-pilot-v1';
 const teacherProfile={name:'Yusuf Y.',initials:'YY'};
