@@ -1,7 +1,7 @@
 import {ayahNumber} from './fatiha.js?v=19';
 import {bindSurahPlayer} from './surah-player.js?v=16';
 import {quizMarkup,quizReady,bindQuiz,stopQuizAudio,restartQuiz} from './quiz.js?v=19';
-import {readerMarkup,bindReader} from './reader.js?v=19';
+import {readerMarkup,bindReader} from './reader.js?v=20';
 import {DAYS,seed,useHamzaProfile,weekOf,record,complete,percent,PRACTICE_MS,timerRemaining,resumeTimer,pauseTimer} from './model.js?v=19';
 const KEY='birlik-pilot-v1';
 const teacherProfile={name:'Yusuf Y.',initials:'YY'};
