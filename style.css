@@ -161,3 +161,5 @@ body.family-focus,.family-focus .main-wrap,.journey{background:var(--bg)}
 @media(max-height:740px) and (max-width:700px){.journey{padding-top:10px}.journey-center{padding-top:6px}.journey h1{margin-top:7px}.illustrated-lesson{margin-top:12px;min-height:155px;padding:14px}.lesson-copy h2{margin-bottom:9px}.lesson-detail{margin-top:9px}.journey .chain-scene{margin:12px 0 4px}.section-heading{margin-bottom:9px}.chain-ring{height:42px}.chain-day-name{margin-top:10px}.journey .journey-bottom{padding-top:6px}.journey-utilities button{min-height:28px}}
 
 @media(max-height:740px) and (max-width:700px){.journey .action-caption:not(:has(button)){display:none}}
+
+.teacher-attribution{margin-bottom:12px;font-size:13px;color:var(--muted)}.teacher-attribution strong{color:var(--brand)}
