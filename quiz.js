@@ -5,6 +5,7 @@ let player=null;
 export function stopQuizAudio(){if(player){player.pause();player.currentTime=0;player=null;}}
 function session(key){if(!sessions.has(key)){let saved;try{saved=JSON.parse(sessionStorage.getItem('birlik-quiz-v1:'+key));}catch{}sessions.set(key,restoreQuiz(saved));}return sessions.get(key);}
 function save(key){try{sessionStorage.setItem('birlik-quiz-v1:'+key,JSON.stringify(session(key)));}catch{/* In-memory progress still works. */}}
+export function restartQuiz(key){sessions.set(key,newQuiz());save(key);}
 export function quizReady(key){return session(key).phase==='ready';}
 export function quizMarkup(key){
  const state=session(key),intro=state.phase==='intro',bridge=state.phase==='bridge';
