@@ -52,6 +52,7 @@ document.querySelector('#date').addEventListener('change',e=>{if(e.target.validi
 document.querySelector('#student')?.addEventListener('change',e=>{studentId=e.target.value;render();});bind();}
 const worldReciters=[
  {flag:'🇹🇷',country:'Türkiye',name:'İshak Danış',audio:'./reciter-audio/ishak-danis.mp3'},
+ {flag:'🇾🇪',country:'Yemen',name:'Muhammed el-Fakih',audio:'./reciter-audio/muhammad-faqih.mp3'},
  {flag:'🇪🇬',country:'Mısır',name:'Mahmud Halil el-Hüsarî',audio:'./surah-audio.mp3'},
  {flag:'🇰🇼',country:'Kuveyt',name:'Mişari Raşid el-Afâsî',audio:'./reciter-audio/alafasy.mp3'},
  {flag:'🇸🇦',country:'Suudi Arabistan',name:'Abdurrahman es-Sudeys',audio:'./reciter-audio/sudais.mp3'}
