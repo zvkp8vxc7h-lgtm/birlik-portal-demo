@@ -1,4 +1,4 @@
-import {DAYS,seed,useHamzaProfile,weekOf,record,complete,percent,PRACTICE_MS,timerRemaining,resumeTimer,pauseTimer} from './model.js?v=8';
+import {DAYS,seed,useHamzaProfile,weekOf,record,complete,percent,PRACTICE_MS,timerRemaining,resumeTimer,pauseTimer} from './model.js?v=9';
 const KEY='birlik-pilot-v1';
 const teacherProfile={name:'Yusuf Y.',initials:'YY'};
 let state=seed(),storageError=false;
