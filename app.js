@@ -1,4 +1,4 @@
-import {DAYS,seed,useHamzaProfile,weekOf,record,complete,percent,PRACTICE_MS,timerRemaining,resumeTimer,pauseTimer} from './model.js?v=9';
+import {DAYS,seed,useHamzaProfile,weekOf,record,complete,percent,PRACTICE_MS,timerRemaining,resumeTimer,pauseTimer} from './model.js?v=10';
 const KEY='birlik-pilot-v1';
 const teacherProfile={name:'Yusuf Y.',initials:'YY'};
 let state=seed(),storageError=false;
@@ -50,8 +50,8 @@ function renderHero(){
  const first=esc(s.name.split(' ')[0]);
  main.innerHTML=`<section class="journey ${celebrate?'just-completed':''} ${count===5?'week-complete':''}" aria-label="${esc(s.name)} için haftalık tekrar">
  <div class="journey-top"><div class="student-identity"><div class="student-name-line"><strong>${esc(s.name)}</strong><span class="student-signal" role="img" aria-label="Öğrenci portalı açık" title="Bu cihazda portal açık"></span></div><span class="student-identity-caption">Öğrenci portalı</span></div><div class="teacher-identity"><span class="teacher-monogram">YY</span><span class="teacher-label">Hocam<strong>${esc(teacherProfile.name)}</strong></span></div></div>
- <div class="journey-center"><div class="welcome lesson-brief"><h1><span>Ders:</span> ${esc(r.assignment)}</h1><p><strong>Çalışılacak yer:</strong> ${esc(r.workRange||'Hocanız belirleyecek.')}</p><p><strong>Hoca notu:</strong> ${esc(r.note)}</p></div>
- <section class="lesson-focus" aria-label="Bu haftanın dersi"><div class="lesson-copy"><span class="lesson-kicker">Bu haftanın dersi</span><h2>${esc(r.assignment)}</h2><p>Birlikte oku.<br>Bir kez de sen tekrar et.</p><button id="lesson-detail" class="lesson-detail">Dersin detayları <span aria-hidden="true">↗</span></button></div><img class="lesson-art" src="./lesson-art.png" alt="" width="240" height="240"><div class="lesson-scope"><span>EVDE TEKRAR</span><strong>${esc(r.workRange||'Çalışılacak bölümü hocanız belirleyecek.')}</strong></div></section>
+ <div class="journey-center">
+ <section class="lesson-focus lesson-summary" aria-label="Ders ve öğrenilen bölüm"><div class="lesson-information"><div class="lesson-field"><span class="info-label">Ders:</span><h1>${esc(r.assignment)}</h1></div><div class="lesson-field learning-field"><span class="info-label">Öğreniyor:</span><h2>${esc(r.workRange||'Hocanız belirleyecek.')}</h2></div></div><img class="lesson-art" src="./lesson-art.png" alt="" width="240" height="240"><div class="teacher-instruction"><span class="info-label">Hoca notu:</span><p>${esc(r.note)}</p></div></section>
  <div class="chain-scene" aria-label="${count} / 5 günlük tekrar tamamlandı"><div class="section-heading"><h2>Birlikte tamamlıyoruz</h2><span><b>${count}</b> / 5 gün</span></div><div class="chain-links">${DAYS.map((day,i)=>{const d=add(week,i),checked=r.days.includes(d);return `<button type="button" class="chain-day ${checked?'is-done':''} ${d===date?'is-today':''}" ${d===date?'aria-current="date"':''} data-day="${d}" aria-label="${day}: ${checked?'Tekrar tamamlandı':d===date?'Bugünün halkası':'Tekrar kaydı yok'}"><div class="chain-ring" style="--link-hue:${25+count*25}"><span>${checked?'✓':d===date?'•':''}</span></div><span class="chain-day-name">${day.slice(0,3)}<small>${checked?'Tamam':d===date?'Bugün':String(new Date(d+'T12:00:00').getDate())}</small></span></button>`;}).join('')}</div>
  <div class="journey-progress"><div class="journey-track" role="progressbar" aria-label="Haftalık tekrar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${count}"><span style="width:${count*20}%;--progress-hue:${25+count*25}"></span></div><span><strong>${count}/5</strong> gün</span></div></div>
  <div class="journey-action">${!done&&!weekend?timerMarkup():''}<button id="complete" class="journey-cta daily-check" role="checkbox" aria-checked="${done}" aria-label="Bugünkü tekrarı yaptık" ${done||weekend?'disabled':''}><span class="check-box" aria-hidden="true">${done?'✓':''}</span><span class="check-copy"><strong>${done?'Bugünkü tekrar tamamlandı':weekend?'Hafta sonu · Ders zamanı':'Bugünkü tekrarı yaptık'}</strong><small>${done?'Bugünün halkası zincire eklendi.':weekend?'Evde tekrar pazartesi devam eder.':'Birlikte çalıştık, bugünün halkası tamam.'}</small></span></button><div class="action-caption">${done?'<span>Bugünün halkası tamam.</span><button id="undo">Geri al</button>':weekend?'Hafta sonu camide, hafta içi birlikte.':'Her gün bir tekrar, hafta sonunda beş halka.'}</div></div>
@@ -66,7 +66,6 @@ function renderHero(){
  
  
  document.querySelector('#teacher-note').onclick=()=>openSheet('note');
- document.querySelector('#lesson-detail').onclick=()=>openSheet('note');
  document.querySelector('#hero-chat').onclick=()=>openSheet('chat');
  document.querySelector('#hero-test').onclick=()=>openSheet('test');
  document.querySelector('#note-to-chat')?.addEventListener('click',()=>openSheet('chat'));
