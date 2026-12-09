@@ -1,0 +1,68 @@
+/* Reversible Aizanagi-inspired homepage study. Reading surfaces stay unchanged. */
+body.family-focus{background:#0b1412}
+.family-focus>.pilot{background:#14231d;color:#b1c8b9;border-bottom:1px solid #284034}
+.family-focus>.pilot span{color:#b1c8b9}
+.portal-layout{max-width:1080px;grid-template-columns:minmax(0,620px) minmax(0,300px);gap:64px;padding:0 32px}
+.portal-layout .journey{--ink:#f2f6ec;--muted:#a9bcb0;--line:#304239;--bg:#101e18;background:radial-gradient(ellipse at 100% 10%,#21423355,transparent 55%),#101e18;max-width:620px;padding:32px 32px 16px;border-inline:1px solid #24392e}
+.journey-top{padding-bottom:22px;border-bottom:1px solid #304239}
+.student-name-line strong{font-size:29px;font-weight:800;letter-spacing:-.05em}
+.student-signal{background:#a7f277;border-color:#c5f8ac;box-shadow:0 0 0 5px #a7f27712,0 0 19px #a7f27770}
+.teacher-monogram{background:#263c30;color:#d4e5cf;border:1px solid #44604b}
+.lesson-summary{background:transparent;border-radius:0;padding:0;overflow:visible;margin-top:27px}
+.lesson-information{width:72%;padding-bottom:24px}
+.journey .info-label{color:#b6cba8;font-size:10px;font-weight:650;letter-spacing:.13em;text-transform:uppercase;margin-bottom:10px}
+.journey .lesson-field h1{font-size:clamp(34px,4vw,47px);line-height:1.04;font-weight:800;letter-spacing:-.055em;color:#f4f6ed}
+.journey .learning-field{margin-top:24px}
+.journey .learning-field h2{color:#f4f6ed;font-size:22px;font-weight:500;letter-spacing:-.025em}
+.lesson-summary .lesson-art{width:180px;height:180px;right:-20px;top:15px;opacity:.8;mask-image:linear-gradient(to right,transparent,#000 38%);z-index:0}
+.teacher-instruction{margin:0;padding:15px 0;border-block:1px solid #304239;background:transparent}
+.teacher-instruction p{color:#d8e3d3;font-size:13px}
+.teacher-instruction .info-label{margin-bottom:7px}
+.chain-scene{margin-top:24px}
+.journey .section-heading{color:#e1eadc}
+.journey .section-heading small{color:#b5c5b7}
+.chain-ring{background:#14221b;border-color:#3a4b3e;box-shadow:none;color:#a8b8aa}
+.chain-day.is-missed .chain-ring{background:#352520;border-color:#ac6555;color:#ffb19b}
+.chain-day.is-done .chain-ring{background:#253e27;border-color:#87b978;color:#d1f6b6}
+.chain-day-name{color:#b9c9b9}
+.day-lock-badge{background:#101e18;color:#b5c5b7}
+.chain-day.is-today .chain-day-name small{background:#30452c;color:#e0f6cd}
+.journey-action{margin-top:15px}
+.separate-lesson{min-height:84px;background:#d3f5a4;border-radius:13px;box-shadow:0 0 30px #a2dc5b12;padding:18px 20px;margin-bottom:18px}
+.separate-lesson:hover{background:#e2ffc0;box-shadow:0 0 36px #a2dc5b25}
+.separate-lesson strong{font-size:24px;letter-spacing:-.045em}
+.separate-lesson small{color:#3f5730}
+.lesson-start-icon{background:#28422c;color:#e0ffbd}
+.journey-action .surah-card{background:transparent;border:1px solid #3a5040;border-radius:13px;color:#e1eadc}
+.surah-listen strong{font-size:17px;font-weight:600}
+.surah-listen small,.surah-timeline span{color:#adbfaa}
+.surah-listen .entry-icon{border-color:#526f52;color:#c9e6b9}
+.surah-timeline input{accent-color:#c4e69e;background:transparent;border:0}
+.journey-bottom{margin-top:25px;padding-top:16px}
+.message-peek{background:#243c2c;color:#d4ecc5;border-color:#3a5540}
+.journey-utilities{margin-top:12px}
+.family-focus .world-voices{color:#e1eadc;padding-top:44px}
+.voices-kicker{color:#b4ce9f;letter-spacing:.16em;font-size:9px}
+.world-voices h2{font-size:36px;font-weight:700;letter-spacing:-.05em;margin:15px 0}
+.voices-intro,.voice-country,.voice-listen small,.world-status{color:#a7baaa}
+.voices-list{gap:0}
+.voice-card{border:0;border-bottom:1px solid #304239;border-radius:0;background:transparent;color:#e1eadc;padding:18px 2px;gap:16px}
+.voice-card:hover,.voice-card[aria-pressed="true"]{background:#1b2c21;border-color:#5d7b4e}
+.voice-info strong{font-size:16px;font-weight:600}
+.voice-flag{font-size:26px}
+.voice-listen{color:#c3e6a1;margin-top:7px;font-size:11px}
+.voices-reflection{border-color:#304239;margin-top:26px}
+.voices-reflection p{color:#aabbad}
+.voices-reflection strong{color:#dbe8d5}
+.reflection-icon,.voices-reflection a{color:#c3e6a1}
+.world-player{background:#1b2c21;border-color:#3a5040;color:#e1eadc}
+.world-player>span{color:#a7baaa}
+.journey button:focus-visible,.world-voices button:focus-visible{outline:2px solid #d3f5a4;outline-offset:4px}
+/* Dialogs use the original light palette, including Arabic text and controls. */
+.journey .hero-dialog{--ink:#203b32;--muted:#58695f;--line:#dde3d8;--bg:#f8f8f2}
+@media(max-width:850px){.portal-layout{display:block;max-width:560px;padding:0}.portal-layout .journey{padding:24px 24px 14px;border:0}.family-focus .world-voices{padding:32px 24px;border-top:1px solid #304239}.world-voices h2{font-size:30px}.voices-list{gap:12px}.voice-card{border:1px solid #304239;border-radius:12px;background:#14221b;padding:18px;flex-basis:225px}.journey .lesson-field h1{font-size:38px}.lesson-summary .lesson-art{width:145px;height:145px;right:-10px;top:18px}}
+@media(max-width:380px){.portal-layout .journey{padding-inline:19px}.journey .lesson-field h1{font-size:34px}.student-name-line strong{font-size:26px}.lesson-summary .lesson-art{width:125px;height:125px;right:-10px}.teacher-identity{gap:5px}.journey .learning-field h2{font-size:20px}}
+.journey .section-heading b{color:#d3f5a4}
+.chain-day-name small{color:#a5b7a4}
+.journey-track{background:#344a39}
+.lesson-summary .lesson-art{mix-blend-mode:luminosity;opacity:.65;mask-image:radial-gradient(ellipse at 60% 48%,#000 26%,transparent 72%)}
