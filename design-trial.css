@@ -66,3 +66,4 @@ body.family-focus{background:#0b1412}
 .chain-day-name small{color:#a5b7a4}
 .journey-track{background:#344a39}
 .lesson-summary .lesson-art{mix-blend-mode:luminosity;opacity:.65;mask-image:radial-gradient(ellipse at 60% 48%,#000 26%,transparent 72%)}
+.journey .assigned-detail{color:#c3d3bd}.journey .lesson-status{color:#bfdda4}.journey .lesson-information:has(.assigned-detail){width:85%}.journey .lesson-information:has(.assigned-detail) h2{max-width:230px}

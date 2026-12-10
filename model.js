@@ -26,3 +26,29 @@ export function useHamzaProfile(state){
  state.messages=state.messages.map(message=>message.studentId==='elif'?{...message,studentId:'hamza'}:message);
  return state;
 }
+
+// Teacher decisions are separate from daily family practice. No inferred mastery.
+export function currentLesson(state,id){return state.lessons?.[id]||null;}
+export function lessonRange(lesson){return `Fâtiha suresi · ${lesson.from===lesson.to?`${lesson.from}. ayet`:`${lesson.from}–${lesson.to}. ayetler`}`;}
+export function assignLesson(state,id,{from,to,reached,note},at){
+ if(!state.students.some(s=>s.id===id))throw new Error('Öğrenci bulunamadı.');
+ if(![from,to,reached].every(n=>Number.isInteger(n)&&n>=1&&n<=7)||from>to)throw new Error('Ayet aralığı 1–7 arasında olmalı; başlangıç bitişten büyük olamaz.');
+ if(typeof note!=='string'||note.length>1500)throw new Error('Hoca notu en fazla 1500 karakter olabilir.');
+ state.lessons??={};state.lessonHistory??=[];
+ const previous=currentLesson(state,id);
+ const lesson={surah:1,from,to,reached,note:note.trim(),status:'assigned',revision:(previous?.revision||0)+1,assignedAt:at};
+ state.lessonHistory.push({studentId:id,action:'assigned',at,lesson:{...lesson},previous:previous?{...previous}:null});
+ state.lessons[id]=lesson;return lesson;
+}
+export function reviewLesson(state,id,status,at){
+ if(!['passed','repeat'].includes(status))throw new Error('Geçersiz değerlendirme.');
+ const lesson=currentLesson(state,id);if(!lesson)throw new Error('Önce bir ders verin.');
+ if(lesson.status===status)return false;
+ lesson.status=status;lesson.reviewedAt=at;
+ state.lessonHistory??=[];state.lessonHistory.push({studentId:id,action:status,at,lesson:{...lesson}});return true;
+}
+// Only a draft: the teacher chooses the range and explicitly assigns it.
+export function suggestedLesson(lesson){
+ if(!lesson||lesson.status!=='passed'||lesson.to===7)return null;
+ return {from:lesson.to+1,to:Math.min(7,lesson.to+(lesson.to-lesson.from+1)),reached:lesson.reached,note:lesson.note};
+}
